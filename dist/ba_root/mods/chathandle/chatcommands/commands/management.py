@@ -1830,8 +1830,9 @@ def add_role_to_player(arguments):
     acc_id =  clientid_to_accountid(cid)
     if acc_id:      
         try:
-            pdata.add_player_role(" ".join(arguments[1:]), acc_id)
-            bs.chatmessage(f"Added role '{" ".join(arguments[1:])}' to {clientid_to_username(cid)}")
+            success = pdata.add_player_role(" ".join(arguments[1:]), acc_id)
+            if success:
+                bs.chatmessage(f"Added role '{" ".join(arguments[1:])}' to {clientid_to_username(cid)}")
         except Exception:
             bs.chatmessage("An error occurred while adding the role.")
 

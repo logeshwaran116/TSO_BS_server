@@ -519,9 +519,11 @@ def add_player_role(role: str, account_id: str) -> None:
             roles[role]["ids"].append(account_id)
             CacheData.roles = roles
             commit_roles(roles)
+            return True
 
     else:
         bs.chatmessage(f"Role {role} doesn't exist")
+        return False
 
 
 def remove_player_role(role: str, account_id: str) -> str:
